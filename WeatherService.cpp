@@ -1,15 +1,17 @@
-﻿#include "JsonService.h"
+﻿#include "XmlService.h"
 #include <iostream>
 
-int main() {
-    setlocale(LC_ALL, "ru_RU.UTF-8");
+int main()
+{
+    setlocale(LC_ALL, "ru");
     try {
-        JsonService js;
-        Weather w = js.getWeather("weather.json");
+        XmlService xs;
+        Weather w = xs.getWeather("weather.xml");
         w.print();
     }
     catch (const std::exception& e) {
-        std::cerr << e.what() << std::endl;
+        std::cerr << "Ошибка: " << e.what() << std::endl;
     }
+
     return 0;
 }
